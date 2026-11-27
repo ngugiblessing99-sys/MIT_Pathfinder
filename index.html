@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MIT Pathfinder</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= LOADING SCREEN ================= -->
+
+    <div id="loader">
+
+        <div class="loader-box">
+
+            <div class="loader-logo">
+                🎓
+            </div>
+
+            <h1>MIT Pathfinder</h1>
+
+            <p>Your Personal AI Academic Operating System</p>
+
+            <div class="loading-bar">
+                <div class="loading-fill"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= LOGIN SCREEN ================= -->
+
+    <section id="loginPage">
+
+        <div class="login-card">
+
+            <h1>MIT Pathfinder</h1>
+
+            <p class="subtitle">
+                Every lesson mastered today brings you one step closer to MIT.
+            </p>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password">
+            </div>
+
+            <button id="loginBtn">
+                Begin My Mission
+            </button>
+
+        </div>
+
+    </section>
+
+<!-- ================= FIRST-TIME SETUP ================= -->
+
+<section id="setupPage" class="setup-page">
+
+    <div class="setup-card">
+
+        <div class="setup-progress">
+            <div class="setup-progress-fill" id="setupProgress"></div>
+        </div>
+
+        <div class="setup-header">
+            <span class="setup-step" id="setupStep">Step 1 of 5</span>
+
+            <h1 id="setupTitle">
+                Welcome to MIT Pathfinder 🎓
+            </h1>
+
+            <p id="setupDescription">
+                Let's build your personal roadmap toward your goals.
+            </p>
+        </div>
+
+        <!-- STEP 1 -->
+
+        <div class="setup-section active" data-step="1">
+
+            <div class="setup-icon">👋</div>
+
+            <h2>Let's get to know you</h2>
+
+            <p>
+                MIT Pathfinder will use this information to personalize
+                your academic journey.
+            </p>
+
+            <div class="setup-input">
+
+                <label for="setupName">
+                    What should we call you?
+                </label>
+
+                <input
+                    type="text"
+                    id="setupName"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                >
+
+            </div>
+
+            <div class="setup-input">
+
+                <label for="setupClass">
+                    What class are you currently in?
+                </label>
+
+                <select id="setupClass">
+
+                    <option value="">
+                        Select your class
+                    </option>
+
+                    <option value="Form 1">Form 1</option>
+                    <option value="Form 2">Form 2</option>
+                    <option value="Form 3">Form 3</option>
+                    <option value="Form 4">Form 4</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- STEP 2 -->
+
+        <div class="setup-section" data-step="2">
+
+            <div class="setup-icon">🎯</div>
+
+            <h2>Your academic mission</h2>
+
+            <p>
+                Tell Pathfinder where you're heading.
+            </p>
+
+            <div class="setup-input">
+
+                <label for="setupUniversity">
+                    Target university
+                </label>
+
+                <input
+                    type="text"
+                    id="setupUniversity"
+                    value="Massachusetts Institute of Technology"
+                >
+
+            </div>
+
+            <div class="setup-input">
+
+                <label for="setupDegree">
+                    Intended degree
+                </label>
+
+                <input
+                    type="text"
+                    id="setupDegree"
+                    value="Computer Science"
+                >
+
+            </div>
+
+            <div class="setup-input">
+
+                <label for="setupCareer">
+                    Dream career
+                </label>
+
+                <input
+                    type="text"
+                    id="setupCareer"
+                    placeholder="e.g. Software Engineer"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- STEP 3 -->
+
+        <div class="setup-section" data-step="3">
+
+            <div class="setup-icon">📚</div>
+
+            <h2>Your study routine</h2>
+
+            <p>
+                We'll use this to create realistic study plans.
+            </p>
+
+            <div class="setup-two-column">
+
+                <div class="setup-input">
+
+                    <label for="weekdayHours">
+                        Weekday study hours
+                    </label>
+
+                    <input
+                        type="number"
+                        id="weekdayHours"
+                        min="0"
+                        max="12"
+                        step="0.5"
+                        placeholder="e.g. 3"
+                    >
+
+                </div>
+
+                <div class="setup-input">
+
+                    <label for="weekendHours">
+                        Weekend study hours
+                    </label>
+
+                    <input
+                        type="number"
+                        id="weekendHours"
+                        min="0"
+                        max="16"
+                        step="0.5"
+                        placeholder="e.g. 5"
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="setup-two-column">
+
+                <div class="setup-input">
+
+                    <label for="wakeTime">
+                        Usual wake-up time
+                    </label>
+
+                    <input
+                        type="time"
+                        id="wakeTime"
+                    >
+
+                </div>
+
+                <div class="setup-input">
+
+                    <label for="sleepTime">
+                        Usual sleep time
+                    </label>
+
+                    <input
+                        type="time"
+                        id="sleepTime"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- STEP 4 -->
+
+        <div class="setup-section" data-step="4">
+
+            <div class="setup-icon">🏆</div>
+
+            <h2>Your KCSE mission</h2>
+
+            <p>
+                Let's establish the academic target you're working toward.
+            </p>
+
+            <div class="setup-input">
+
+                <label for="kcseDate">
+                    KCSE examination date
+                </label>
+
+                <input
+                    type="date"
+                    id="kcseDate"
+                >
+
+            </div>
+
+            <div class="setup-input">
+
+                <label for="targetGrade">
+                    Target overall grade
+                </label>
+
+                <select id="targetGrade">
+
+                    <option value="">
+                        Select target
+                    </option>
+
+                    <option value="A">
+                        A
+                    </option>
+
+                    <option value="A-">
+                        A-
+                    </option>
+
+                    <option value="B+">
+                        B+
+                    </option>
+
+                    <option value="B">
+                        B
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- STEP 5 -->
+
+        <div class="setup-section" data-step="5">
+
+            <div class="setup-icon">🚀</div>
+
+            <h2>Your mission is ready</h2>
+
+            <p>
+                Pathfinder has everything it needs to begin building
+                your personalized academic journey.
+            </p>
+
+            <div class="setup-summary" id="setupSummary">
+
+                <!-- Generated by JavaScript -->
+
+            </div>
+
+            <div class="setup-final-message">
+
+                <strong>
+                    Your journey starts today.
+                </strong>
+
+                <span>
+                    Every verified study session will contribute to
+                    your progress.
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="setup-navigation">
+
+            <button
+                type="button"
+                id="setupBack"
+                class="setup-secondary"
+            >
+                ← Back
+            </button>
+
+            <button
+                type="button"
+                id="setupNext"
+                class="setup-primary"
+            >
+                Continue →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= DAILY CHECK-IN ================= -->
+
+<section id="dailyCheckinPage" class="checkin-page">
+
+    <div class="checkin-card">
+
+        <div class="checkin-top">
+
+            <span class="checkin-badge">
+                DAILY MISSION
+            </span>
+
+            <div class="checkin-date" id="checkinDate">
+                Today
+            </div>
+
+        </div>
+
+        <div class="checkin-header">
+
+            <div class="checkin-icon">
+                📅
+            </div>
+
+            <h1 id="checkinGreeting">
+                Good morning!
+            </h1>
+
+            <p>
+                Before you begin today's mission,
+                take a moment to check in.
+            </p>
+
+        </div>
+
+
+        <!-- QUESTION 1 -->
+
+        <div class="checkin-question">
+
+            <label>
+                How are you feeling today?
+            </label>
+
+            <div class="mood-options">
+
+                <button type="button" class="mood-option" data-mood="Excellent">
+                    🤩
+                    <span>Excellent</span>
+                </button>
+
+                <button type="button" class="mood-option" data-mood="Good">
+                    😊
+                    <span>Good</span>
+                </button>
+
+                <button type="button" class="mood-option" data-mood="Okay">
+                    😐
+                    <span>Okay</span>
+                </button>
+
+                <button type="button" class="mood-option" data-mood="Tired">
+                    😴
+                    <span>Tired</span>
+                </button>
+
+                <button type="button" class="mood-option" data-mood="Stressed">
+                    😟
+                    <span>Stressed</span>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION 2 -->
+
+        <div class="checkin-question">
+
+            <label for="energyLevel">
+                What's your energy level?
+            </label>
+
+            <div class="range-container">
+
+                <input
+                    type="range"
+                    id="energyLevel"
+                    min="1"
+                    max="10"
+                    value="7"
+                >
+
+                <div class="range-labels">
+                    <span>Low</span>
+                    <strong id="energyValue">7 / 10</strong>
+                    <span>High</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION 3 -->
+
+        <div class="checkin-question">
+
+            <label for="sleepHours">
+                How many hours did you sleep?
+            </label>
+
+            <input
+                type="number"
+                id="sleepHours"
+                min="0"
+                max="15"
+                step="0.5"
+                placeholder="e.g. 7.5"
+            >
+
+        </div>
+
+
+        <!-- QUESTION 4 -->
+
+        <div class="checkin-question">
+
+            <label>
+                Which subjects are you studying today?
+            </label>
+
+            <div class="subject-options">
+
+                <button type="button" class="subject-option" data-subject="Math">
+                    Mathematics
+                </button>
+
+                <button type="button" class="subject-option" data-subject="English">
+                    English
+                </button>
+
+                <button type="button" class="subject-option" data-subject="Kiswahili">
+                    Kiswahili
+                </button>
+
+                <button type="button" class="subject-option" data-subject="Biology">
+                    Biology
+                </button>
+
+                <button type="button" class="subject-option" data-subject="Chemistry">
+                    Chemistry
+                </button>
+
+                <button type="button" class="subject-option" data-subject="Physics">
+                    Physics
+                </button>
+
+                <button type="button" class="subject-option" data-subject="CRE">
+                    CRE
+                </button>
+
+                <button type="button" class="subject-option" data-subject="Computer Studies">
+                    Computer Studies
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION 5 -->
+
+        <div class="checkin-question">
+
+            <label for="studyHoursToday">
+                How much do you plan to study today?
+            </label>
+
+            <select id="studyHoursToday">
+
+                <option value="">
+                    Select study time
+                </option>
+
+                <option value="1">
+                    1 hour
+                </option>
+
+                <option value="2">
+                    2 hours
+                </option>
+
+                <option value="3">
+                    3 hours
+                </option>
+
+                <option value="4">
+                    4 hours
+                </option>
+
+                <option value="5">
+                    5 hours
+                </option>
+
+                <option value="6">
+                    6+ hours
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- QUESTION 6 -->
+
+        <div class="checkin-question">
+
+            <label for="dailyGoal">
+                What's your most important academic goal today?
+            </label>
+
+            <textarea
+                id="dailyGoal"
+                rows="3"
+                placeholder="Example: Understand quadratic equations and complete 20 practice questions."
+            ></textarea>
+
+        </div>
+
+
+        <!-- QUESTION 7 -->
+
+        <div class="checkin-question">
+
+            <label for="yesterdayDifficulty">
+                What did you struggle with yesterday?
+            </label>
+
+            <textarea
+                id="yesterdayDifficulty"
+                rows="3"
+                placeholder="Tell Pathfinder what you found difficult..."
+            ></textarea>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        <div class="checkin-summary">
+
+            <div class="summary-icon">
+                🎯
+            </div>
+
+            <div>
+
+                <strong>
+                    Ready to begin?
+                </strong>
+
+                <p>
+                    Your answers will be used to create
+                    today's personalized mission.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="button"
+            id="completeCheckinBtn"
+            class="checkin-primary"
+        >
+            Begin Today's Mission 🚀
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================= MISSION CONTROL ================= -->
+
+<section id="missionControlPage" class="mission-page">
+
+    <div class="mission-container">
+
+        <!-- HEADER -->
+
+        <div class="mission-header">
+
+            <div>
+
+                <span class="mission-badge">
+                    TODAY'S MISSION
+                </span>
+
+                <h1 id="missionGreeting">
+                    Your mission is ready 🚀
+                </h1>
+
+                <p id="missionDate">
+                    Today
+                </p>
+
+            </div>
+
+            <div class="mission-score">
+
+                <span>Daily Focus</span>
+
+                <strong id="missionFocusScore">
+                    0%
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOTIVATION -->
+
+        <div class="mission-motivation">
+
+            <div class="motivation-icon">
+                🔥
+            </div>
+
+            <div>
+
+                <strong id="missionMotivationTitle">
+                    One step at a time.
+                </strong>
+
+                <p id="missionMotivationText">
+                    You don't need a perfect day.
+                    You need a productive one.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- MISSION SUMMARY -->
+
+        <div class="mission-summary-grid">
+
+            <div class="mission-stat">
+
+                <span>Planned Study</span>
+
+                <strong id="missionStudyHours">
+                    0 hours
+                </strong>
+
+            </div>
+
+            <div class="mission-stat">
+
+                <span>Subjects</span>
+
+                <strong id="missionSubjectCount">
+                    0
+                </strong>
+
+            </div>
+
+            <div class="mission-stat">
+
+                <span>Energy</span>
+
+                <strong id="missionEnergy">
+                    0 / 10
+                </strong>
+
+            </div>
+
+            <div class="mission-stat">
+
+                <span>Sleep</span>
+
+                <strong id="missionSleep">
+                    0 hrs
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- TODAY'S SUBJECTS -->
+
+        <div class="mission-section">
+
+            <div class="mission-section-header">
+
+                <div>
+
+                    <span class="section-label">
+                        YOUR SUBJECTS
+                    </span>
+
+                    <h2>
+                        Today's Study Plan
+                    </h2>
+
+                </div>
+
+                <span id="missionProgressText">
+                    0 of 0 completed
+                </span>
+
+            </div>
+
+
+            <div
+                id="missionSubjects"
+                class="mission-subjects"
+            >
+
+                <!-- Generated by JavaScript -->
+
+            </div>
+
+        </div>
+
+
+        <!-- DAILY GOAL -->
+
+        <div class="mission-goal">
+
+            <div class="goal-icon">
+                🎯
+            </div>
+
+            <div>
+
+                <span>
+                    TODAY'S MAIN GOAL
+                </span>
+
+                <p id="missionGoal">
+                    Your goal will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- START BUTTON -->
+
+        <button
+            type="button"
+            id="startMissionBtn"
+            class="mission-start-btn"
+        >
+            Begin First Study Session →
+        </button>
+
+
+        <!-- RETURN TO DASHBOARD -->
+
+        <button
+            type="button"
+            id="missionDashboardBtn"
+            class="mission-dashboard-btn"
+        >
+            Return to Dashboard
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================= STUDY SESSION ================= -->
+
+<section id="studySessionPage" class="study-session-page">
+
+    <div class="study-session-container">
+
+        <!-- TOP -->
+
+        <div class="study-session-top">
+
+            <button
+                type="button"
+                id="backToMissionBtn"
+                class="back-mission-btn"
+            >
+                ← Back to Mission
+            </button>
+
+            <span class="session-status">
+                STUDY SESSION
+            </span>
+
+        </div>
+
+
+        <!-- HEADER -->
+
+        <div class="study-session-header">
+
+            <div
+                id="sessionSubjectIcon"
+                class="session-subject-icon"
+            >
+                📚
+            </div>
+
+            <span
+                id="sessionSubject"
+                class="session-subject"
+            >
+                Mathematics
+            </span>
+
+            <h1>
+                Focus Mode
+            </h1>
+
+            <p>
+                Tell Pathfinder exactly what you're studying,
+                then begin your focused session.
+            </p>
+
+        </div>
+
+
+        <!-- TOPIC -->
+
+        <div class="session-card">
+
+            <label for="sessionTopic">
+                📖 What topic are you studying?
+            </label>
+
+            <input
+                type="text"
+                id="sessionTopic"
+                placeholder="Example: Quadratic Equations"
+                autocomplete="off"
+            >
+
+            <p class="input-help">
+                Be specific. Pathfinder will use this topic
+                when checking your understanding later.
+            </p>
+
+        </div>
+
+
+        <!-- STUDY TIME -->
+
+        <div class="session-card">
+
+            <label for="sessionMinutes">
+                ⏱ How long will you study?
+            </label>
+
+            <select id="sessionMinutes">
+
+                <option value="">
+                    Choose duration
+                </option>
+
+                <option value="15">
+                    15 minutes
+                </option>
+
+                <option value="25">
+                    25 minutes
+                </option>
+
+                <option value="30">
+                    30 minutes
+                </option>
+
+                <option value="45">
+                    45 minutes
+                </option>
+
+                <option value="60">
+                    1 hour
+                </option>
+
+                <option value="90">
+                    1 hour 30 minutes
+                </option>
+
+                <option value="120">
+                    2 hours
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- FOCUS TIMER -->
+
+        <div
+            id="studyTimerCard"
+            class="study-timer-card"
+        >
+
+            <span class="timer-label">
+                FOCUS TIME
+            </span>
+
+            <div
+                id="studyTimer"
+                class="study-timer"
+            >
+                00:00
+            </div>
+
+            <p id="timerStatus">
+                Ready when you are.
+            </p>
+
+        </div>
+
+
+        <!-- SESSION ACTIONS -->
+
+        <div class="session-actions">
+
+            <button
+                type="button"
+                id="startStudyBtn"
+                class="start-study-btn"
+            >
+                ▶ Start Studying
+            </button>
+
+            <button
+                type="button"
+                id="finishStudyBtn"
+                class="finish-study-btn"
+                disabled
+            >
+                ✓ Finish Session
+            </button>
+
+        </div>
+
+
+        <!-- SESSION RULE -->
+
+        <div class="session-rule">
+
+            <span>🧠</span>
+
+            <p>
+                After your session, Pathfinder will ask
+                you questions about <strong id="verificationTopic">
+                your topic
+                </strong> to verify your understanding.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= STUDY VERIFICATION ================= -->
+
+<section
+    id="studyVerificationPage"
+    class="study-verification-page"
+>
+
+    <div class="verification-container">
+
+        <div class="verification-badge">
+            🧠 KNOWLEDGE CHECK
+        </div>
+
+        <div class="verification-header">
+
+            <div
+                id="verificationSubjectIcon"
+                class="verification-subject-icon"
+            >
+                📚
+            </div>
+
+            <span
+                id="verificationSubject"
+                class="verification-subject"
+            >
+                Mathematics
+            </span>
+
+            <h1>
+                Prove What You Learned
+            </h1>
+
+            <p>
+                This isn't a test of perfection.
+                It's a quick check to see whether
+                you understood the topic you studied.
+            </p>
+
+        </div>
+
+
+        <!-- TOPIC -->
+
+        <div class="verification-topic-card">
+
+            <span>
+                TOPIC STUDIED
+            </span>
+
+            <strong id="verifiedTopic">
+                Your topic
+            </strong>
+
+        </div>
+
+
+        <!-- QUESTIONS -->
+
+        <div
+            id="verificationQuestions"
+            class="verification-questions"
+        >
+
+            <!-- Questions will be generated here -->
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div
+            id="verificationResult"
+            class="verification-result"
+            style="display:none;"
+        >
+
+            <div
+                id="verificationResultIcon"
+                class="verification-result-icon"
+            >
+                🎯
+            </div>
+
+            <h2 id="verificationResultTitle">
+                Verification Complete
+            </h2>
+
+            <p id="verificationResultMessage">
+                Your results will appear here.
+            </p>
+
+            <div class="verification-score">
+
+                <span>
+                    SCORE
+                </span>
+
+                <strong id="verificationScore">
+                    0%
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUTTON -->
+
+        <button
+            type="button"
+            id="submitVerificationBtn"
+            class="submit-verification-btn"
+        >
+            Submit Answers →
+        </button>
+
+
+        <button
+            type="button"
+            id="returnToMissionBtn"
+            class="return-mission-btn"
+            style="display:none;"
+        >
+            Return to Mission Control
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================= STUDY VERIFICATION ================= -->
+
+<section
+    id="studyVerificationPage"
+    class="study-verification-page"
+>
+
+    <div class="verification-container">
+
+        <div class="verification-badge">
+            🧠 KNOWLEDGE CHECK
+        </div>
+
+        <div class="verification-header">
+
+            <div
+                id="verificationSubjectIcon"
+                class="verification-subject-icon"
+            >
+                📚
+            </div>
+
+            <span
+                id="verificationSubject"
+                class="verification-subject"
+            >
+                Mathematics
+            </span>
+
+            <h1>
+                Prove What You Learned
+            </h1>
+
+            <p>
+                This isn't a test of perfection.
+                It's a quick check to see whether
+                you understood the topic you studied.
+            </p>
+
+        </div>
+
+
+        <!-- TOPIC -->
+
+        <div class="verification-topic-card">
+
+            <span>
+                TOPIC STUDIED
+            </span>
+
+            <strong id="verifiedTopic">
+                Your topic
+            </strong>
+
+        </div>
+
+
+        <!-- QUESTIONS -->
+
+        <div
+            id="verificationQuestions"
+            class="verification-questions"
+        >
+
+            <!-- Questions will be generated here -->
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div
+            id="verificationResult"
+            class="verification-result"
+            style="display:none;"
+        >
+
+            <div
+                id="verificationResultIcon"
+                class="verification-result-icon"
+            >
+                🎯
+            </div>
+
+            <h2 id="verificationResultTitle">
+                Verification Complete
+            </h2>
+
+            <p id="verificationResultMessage">
+                Your results will appear here.
+            </p>
+
+            <div class="verification-score">
+
+                <span>
+                    SCORE
+                </span>
+
+                <strong id="verificationScore">
+                    0%
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUTTON -->
+
+        <button
+            type="button"
+            id="submitVerificationBtn"
+            class="submit-verification-btn"
+        >
+            Submit Answers →
+        </button>
+
+
+        <button
+            type="button"
+            id="returnToMissionBtn"
+            class="return-mission-btn"
+            style="display:none;"
+        >
+            Return to Mission Control
+        </button>
+
+    </div>
+
+</section>
+
+    <!-- ================= MAIN APP ================= -->
+
+    <div id="app">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                🎓
+
+                <span>MIT Pathfinder</span>
+
+            </div>
+
+            <nav>
+
+                <a href="#" class="active">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-book"></i>
+                    Subjects
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-list-check"></i>
+                    Daily Check-In
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-robot"></i>
+                    AI Coach
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Analytics
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-trophy"></i>
+                    Achievements
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-bullseye"></i>
+                    MIT Planner
+                </a>
+
+                <a href="#">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- Main -->
+
+        <main>
+
+            <!-- Top Bar -->
+
+            <header>
+
+                <div>
+
+                    <h2>
+                        Welcome Back, Blessing 👋
+                    </h2>
+
+                    <p>
+                        Mission Control
+                    </p>
+
+                </div>
+
+            </header>
+
+            <!-- Mission Card -->
+
+            <section class="mission-card">
+
+                <h2>
+                    🎯 Today's Mission
+                </h2>
+
+                <ul>
+
+                    <li>✅ Mathematics - Quadratic Equations</li>
+
+                    <li>🟡 Chemistry - Organic Chemistry</li>
+
+                    <li>🟡 Physics - Current Electricity</li>
+
+                    <li>🟡 Computer Studies - HTML Revision</li>
+
+                </ul>
+
+            </section>
+
+            <!-- Statistics -->
+
+            <section class="stats">
+
+                <div class="card">
+                    <h3>MIT Readiness</h3>
+                    <span>48%</span>
+                </div>
+
+                <div class="card">
+                    <h3>Academic Integrity</h3>
+                    <span>100%</span>
+                </div>
+
+                <div class="card">
+                    <h3>Study Streak</h3>
+                    <span>0 Days</span>
+                </div>
+
+                <div class="card">
+                    <h3>Level</h3>
+                    <span>1</span>
+                </div>
+
+            </section>
+
+            <!-- AI Coach -->
+
+            <section class="coach">
+
+                <h2>🤖 AI Coach</h2>
+
+                <p>
+
+                    Welcome to MIT Pathfinder.
+
+                    Today is the first day of your journey.
+
+                    Every study session, every project and every challenge you complete
+                    will bring you closer to becoming the software engineer you aspire to be.
+
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript -->
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
